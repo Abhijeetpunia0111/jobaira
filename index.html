@@ -32,7 +32,8 @@
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-[26px] text-lg font-bold whitespace-nowrap transition hover:brightness-95 active:scale-[.98];
   }
   @utility btn-orange {
-    @apply btn bg-secondary text-ink;
+    @apply btn bg-secondary text-paper;
+    & img { filter: brightness(0) invert(1); }   /* icons turn white too */
   }
   @layer components {
     .crop { @apply absolute overflow-hidden pointer-events-none; }
