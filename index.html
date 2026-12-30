@@ -22,7 +22,7 @@
     @keyframes up { to { transform: translateY(-50%); } }
   }
   @layer base {
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body { @apply bg-paper font-head text-ink; }
     button, a { @apply cursor-pointer; }
     :focus-visible { @apply outline-2 outline-offset-2 outline-secondary; }
@@ -47,6 +47,10 @@
   @media (width < 40rem) {
     .subtext { font-size: 15px; line-height: 1.375; letter-spacing: -0.025em; }
   }
+  /* fade in on scroll: classes are added by the script, so content stays visible without it */
+  .reveal    { opacity: 0; }
+  .reveal.in { animation: reveal .7s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes reveal { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .animate-up { animation: none; }
@@ -56,18 +60,19 @@
 <body class="overflow-x-clip">
 
 <!-- ===== Header ===== -->
-<header class="bg-cream">
-  <nav class="mx-auto flex max-w-[1337px] items-center justify-between gap-4 px-4 py-1">
-    <div class="flex items-center gap-6 xl:gap-12">
-      <a href="#" class="flex items-center gap-2.5 py-2" aria-label="Jobaira home">
+<!-- sticky: full width at the top, floating pill once scrolled -->
+<header id="header" class="group sticky top-0 z-50 h-[73px] bg-cream transition-colors duration-300 data-stuck:bg-transparent">
+  <nav class="mx-auto flex h-full max-w-[1337px] items-center justify-between gap-4 rounded-full border border-transparent px-4 transition-all duration-500 ease-out motion-reduce:transition-none group-data-stuck:h-[62px] group-data-stuck:max-w-[min(780px,calc(100%-1.5rem))] group-data-stuck:translate-y-2 group-data-stuck:border-black/5 group-data-stuck:bg-paper/90 group-data-stuck:pr-2 group-data-stuck:shadow-[0_10px_30px_#14142920] group-data-stuck:backdrop-blur-md">
+    <div class="flex items-center gap-6 transition-all duration-500 xl:gap-12 lg:group-data-stuck:gap-2 xl:group-data-stuck:gap-4">
+      <a href="#" class="flex items-center gap-2.5 py-2 transition-all duration-500 lg:group-data-stuck:gap-0" aria-label="Jobaira home">
         <img src="assets/logo-mark.svg" alt="" class="h-[39px] w-[35px]">
-        <img src="assets/logo-word.svg" alt="Jobaira" class="h-[23px] w-[103px]">
+        <img src="assets/logo-word.svg" alt="Jobaira" class="h-[23px] w-[103px] transition-all duration-500 lg:group-data-stuck:w-0 lg:group-data-stuck:opacity-0">
       </a>
-      <ul class="hidden text-lg font-medium lg:flex">
-        <li><a href="#" class="block border-b-[3px] border-primary p-3 py-5 font-bold xl:p-5">Home</a></li>
-        <li><a href="#jobs" class="block border-b-[3px] border-transparent p-3 py-5 hover:border-primary/30 xl:p-5">Find a Job</a></li>
-        <li><a href="#hire" class="block border-b-[3px] border-transparent p-3 py-5 hover:border-primary/30 xl:p-5">Hire an Employee</a></li>
-        <li><a href="#contact" class="block border-b-[3px] border-transparent p-3 py-5 hover:border-primary/30 xl:p-5">Contact</a></li>
+      <ul class="hidden text-lg font-medium whitespace-nowrap lg:flex lg:group-data-stuck:text-base">
+        <li><a href="#" class="block border-b-[3px] border-primary p-3 py-5 font-bold transition-all duration-500 xl:p-5 group-data-stuck:border-transparent group-data-stuck:px-3 group-data-stuck:py-3 group-data-stuck:text-primary">Home</a></li>
+        <li><a href="#jobs" class="block border-b-[3px] border-transparent p-3 py-5 transition-all duration-500 hover:border-primary/30 xl:p-5 group-data-stuck:px-3 group-data-stuck:py-3 group-data-stuck:hover:text-primary">Find a Job</a></li>
+        <li><a href="#hire" class="block border-b-[3px] border-transparent p-3 py-5 transition-all duration-500 hover:border-primary/30 xl:p-5 group-data-stuck:px-3 group-data-stuck:py-3 group-data-stuck:hover:text-primary">Hire an Employee</a></li>
+        <li><a href="#contact" class="block border-b-[3px] border-transparent p-3 py-5 transition-all duration-500 hover:border-primary/30 xl:p-5 group-data-stuck:px-3 group-data-stuck:py-3 group-data-stuck:hover:text-primary">Contact</a></li>
       </ul>
     </div>
     <div class="flex items-center gap-2.5">
@@ -80,7 +85,7 @@
       </button>
     </div>
   </nav>
-  <ul id="menu" class="hidden border-t border-grey/20 px-4 py-2 text-lg font-medium lg:hidden!">
+  <ul id="menu" class="absolute inset-x-3 top-full mt-2 invisible origin-top -translate-y-3 scale-95 opacity-0 transition-all duration-300 ease-out data-open:visible data-open:translate-y-0 data-open:scale-100 data-open:opacity-100 motion-reduce:transition-none max-h-[calc(100dvh-90px)] overflow-y-auto rounded-3xl border border-black/5 bg-cream px-5 py-2 text-lg font-medium shadow-[0_16px_40px_#14142926] lg:hidden!">
     <li><a href="#" class="block py-3 font-bold text-primary">Home</a></li>
     <li><a href="#jobs" class="block py-3">Find a Job</a></li>
     <li><a href="#hire" class="block py-3">Hire an Employee</a></li>
@@ -96,22 +101,22 @@
   <div class="absolute bottom-0 left-[13.3%] h-[106px] w-[74.4%] rounded-t-[60px] border-[36px] border-b-0 border-secondary md:rounded-t-[124px] md:border-[79px] md:border-b-0"></div>
 
   <div class="relative mx-auto flex max-w-[1537px] flex-col lg:block lg:h-[581px]">
-    <div class="px-4 pt-10 sm:px-8 lg:absolute lg:top-[118px] lg:left-[7%] lg:w-[40%] lg:max-w-[520px] lg:p-0">
+    <div class="px-4 pt-10 text-center sm:px-8 lg:text-left lg:absolute lg:top-[118px] lg:left-[7%] lg:w-[40%] lg:max-w-[520px] lg:p-0">
       <h1 class="text-[clamp(2.5rem,4.2vw,4rem)] leading-[1.15] font-bold tracking-[-0.02em] max-lg:text-[clamp(2rem,7vw,3.25rem)]">
         Get hired direct.<br><span class="text-primary">Pay no fees.</span>
       </h1>
-      <p class="subtext mt-4 max-w-[520px] font-body text-base font-medium lg:mt-6 text-sub lg:text-xl">Jobaira connects workers straight to employers. No agents in between, and no fees for workers.</p>
+      <p class="subtext mx-auto mt-4 max-w-[520px] font-body text-base lg:mx-0 font-medium lg:mt-6 text-sub lg:text-xl">Jobaira connects workers straight to employers. No agents in between, and no fees for workers.</p>
     </div>
 
     <!-- art: positions are percentages of the 800×581 Figma area -->
-    <div class="@container relative mx-auto mt-6 aspect-[800/581] w-full max-w-[800px] overflow-hidden lg:absolute lg:top-0 lg:right-0 lg:mt-0 lg:w-[52.05%]">
+    <div class="@container relative mx-auto mt-6 aspect-[800/581] w-full max-w-[800px] overflow-hidden lg:absolute lg:top-0 lg:right-0 lg:mt-0 lg:w-[52.05%] max-lg:[transform:translateX(-5%)]">
       <div class="absolute top-[3.27%] left-[19.09%] h-[105.7%] w-[32.71%] bg-primary [clip-path:polygon(37.25%_0,100%_0,62.75%_100%,0_100%)]"></div>
       <div class="absolute top-[3.27%] left-[42.66%] h-[105.7%] w-[32.71%] bg-[#1a1a98] [clip-path:polygon(37.25%_0,100%_0,62.75%_100%,0_100%)]"></div>
       <div class="absolute top-[3.27%] left-[66.23%] h-[105.7%] w-[32.71%] bg-primary [clip-path:polygon(37.25%_0,100%_0,62.75%_100%,0_100%)]"></div>
       <p class="absolute top-[10.07%] left-[33.39%] text-paper"><b class="block text-[3.84cqw] leading-[1.4] font-extrabold">₹0</b><span class="block font-body text-[1.92cqw]">fee for workers</span></p>
       <p class="absolute top-[10.07%] left-[56.96%] text-paper"><b class="block text-[3.84cqw] leading-[1.4] font-extrabold">Direct</b><span class="block font-body text-[1.92cqw]">no agents</span></p>
       <p class="absolute top-[10.07%] left-[79.1%] text-paper"><b class="block text-[3.84cqw] leading-[1.4] font-extrabold">Checked</b><span class="block font-body text-[1.92cqw]">employers</span></p>
-      <img src="assets/hero-subtract.svg" alt="" class="absolute top-[40.73%] left-[.73%] h-[10.64%] w-[8.45%]">
+      <img src="assets/hero-subtract.svg" alt="" class="absolute top-[40.73%] left-[.73%] h-[10.64%] w-[8.45%] max-lg:hidden">
       <div class="crop p-left top-[24.58%] left-[10.36%] h-[75.8%] w-[36.61%]"><img src="assets/hero-left.png" alt="A delivery worker"></div>
       <div class="crop p-full top-[18.43%] left-[59.6%] h-[87.25%] w-[38.23%] rounded-t-full"><img src="assets/woman-or-delivery.png" alt="A smiling worker"></div>
       <div class="crop p-elec top-[15.59%] left-[26.16%] h-[84.79%] w-[52.56%]"><img src="assets/electrician.png" alt="An electrician"></div>
@@ -303,14 +308,20 @@
 </footer>
 
 <script>
+  // sticky header
+  const header = document.getElementById('header');
+  const onScroll = () => header.toggleAttribute('data-stuck', scrollY > 10);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
   // mobile menu
   const menuBtn = document.getElementById('menu-btn');
   const menu = document.getElementById('menu');
   menuBtn.onclick = () => {
-    const open = !menu.classList.toggle('hidden');
+    const open = menu.toggleAttribute('data-open');
     menuBtn.setAttribute('aria-expanded', open);
   };
-  menu.onclick = () => { menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', false); };
+  menu.onclick = () => { menu.removeAttribute('data-open'); menuBtn.setAttribute('aria-expanded', false); };
 
   // job cards
   const jobs = [
@@ -371,6 +382,28 @@
   };
   fill('col-a', [card(maya, referred), card(jordan, 'Hiring directly was straightforward. We spoke with Maya, checked her experience, and agreed on the role and start date.'), card(maya, referred)]);
   fill('col-b', [card(jordan, check), card(maya, 'No one asked me to pay a fee to apply or get the job.'), card(jordan, check)]);
+
+  // fade in on scroll
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const targets = document.querySelectorAll([
+      'main > section:first-child > div > div',       // hero text and art
+      '#search', '#search + div',
+      '#jobs h2', '#jobs h2 + p', '#jobs [role=group]', '#job-grid > a',
+      '#hire > div',
+      'main article', '.text-center > h2', '.text-center > span', '.text-center > h2 + p',
+      'main > section:last-child > div > div',        // testimonials
+      'footer > div:not(:last-child)',
+    ].join(','));
+    const observer = new IntersectionObserver(entries => {
+      // items entering together appear one after another
+      entries.filter(e => e.isIntersecting).forEach((e, n) => {
+        e.target.style.animationDelay = `${n * 90}ms`;
+        e.target.classList.add('in');
+        observer.unobserve(e.target);
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(el => { el.classList.add('reveal'); observer.observe(el); });
+  }
 </script>
 </body>
 </html>
