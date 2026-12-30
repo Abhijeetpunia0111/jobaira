@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobaira: Get hired direct. Pay no fees.</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-primary: #2323c9;
+    --color-secondary: #ff7a1a;
+    --color-ink: #14142b;
+    --color-sub: #505050;
+    --color-grey: #989898;
+    --color-cream: #f7f5f0;
+    --color-paper: #fefefe;
+    --font-head: "Manrope", sans-serif;
+    --font-body: "Space Grotesk", sans-serif;
+    --animate-up: up 40s linear infinite;
+    @keyframes up { to { transform: translateY(-50%); } }
+  }
+  @layer base {
+    html { scroll-behavior: smooth; }
+    body { @apply bg-paper font-head text-ink; }
+    button, a { @apply cursor-pointer; }
+    :focus-visible { @apply outline-2 outline-offset-2 outline-secondary; }
+  }
+  @utility btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-[26px] text-lg font-bold whitespace-nowrap transition hover:brightness-95 active:scale-[.98];
+  }
+  @utility btn-orange {
+    @apply btn bg-secondary text-ink;
+  }
+  @layer components {
+    .crop { @apply absolute overflow-hidden pointer-events-none; }
+    .crop img { @apply absolute max-w-none; }
+  }
+  /* photo crops taken from Figma */
+  .p-left img    { height:100%; width:225.41%; left:-44.61%; top:0; }
+  .p-elec img    { height:100%; width:175.78%; left:-35.62%; top:0; }
+  .p-cook img    { height:108.72%; width:116.75%; left:-13.05%; top:-4.36%; }
+  .p-driver img  { height:207.92%; width:168.92%; left:-38.82%; top:6.93%; }
+  .p-full img    { height:100%; width:100%; left:0; top:0; object-fit:cover; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .animate-up { animation: none; }
+  }
+</style>
+</head>
+<body class="overflow-x-clip">
+
+<!-- ===== Header ===== -->
+<header class="bg-cream">
+  <nav class="mx-auto flex max-w-[1337px] items-center justify-between gap-4 px-4 py-1">
+    <div class="flex items-center gap-6 xl:gap-12">
+      <a href="#" class="flex items-center gap-2.5 py-2" aria-label="Jobaira home">
+        <img src="assets/logo-mark.svg" alt="" class="h-[39px] w-[35px]">
+        <img src="assets/logo-word.svg" alt="Jobaira" class="h-[23px] w-[103px]">
+      </a>
+      <ul class="hidden text-lg font-medium lg:flex">
+        <li><a href="#" class="block border-b-[3px] border-primary p-3 py-5 font-bold xl:p-5">Home</a></li>
+        <li><a href="#jobs" class="block border-b-[3px] border-transparent p-3 py-5 hover:border-primary/30 xl:p-5">Find a Job</a></li>
+        <li><a href="#hire" class="block border-b-[3px] border-transparent p-3 py-5 hover:border-primary/30 xl:p-5">Hire an Employee</a></li>
+        <li><a href="#contact" class="block border-b-[3px] border-transparent p-3 py-5 hover:border-primary/30 xl:p-5">Contact</a></li>
+      </ul>
+    </div>
+    <div class="flex items-center gap-2.5">
+      <button type="button" class="btn hidden px-3 font-medium sm:inline-flex">
+        <img src="assets/icon-globe.svg" alt="" class="size-4">English<img src="assets/icon-down.svg" alt="" class="size-4">
+      </button>
+      <button type="button" class="btn-orange max-lg:hidden"><img src="assets/icon-user.svg" alt="" class="size-4">Login</button>
+      <button id="menu-btn" type="button" class="grid size-12 place-items-center rounded-full border border-grey/30 lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <span class="h-0.5 w-5 bg-ink shadow-[0_6px_0_var(--color-ink),0_-6px_0_var(--color-ink)]"></span>
+      </button>
+    </div>
+  </nav>
+  <ul id="menu" class="hidden border-t border-grey/20 px-4 py-2 text-lg font-medium lg:hidden!">
+    <li><a href="#" class="block py-3 font-bold text-primary">Home</a></li>
+    <li><a href="#jobs" class="block py-3">Find a Job</a></li>
+    <li><a href="#hire" class="block py-3">Hire an Employee</a></li>
+    <li><a href="#contact" class="block py-3">Contact</a></li>
+    <li class="py-3"><button type="button" class="btn-orange w-full"><img src="assets/icon-user.svg" alt="" class="size-4">Login</button></li>
+  </ul>
+</header>
+
+<main>
+<!-- ===== Hero ===== -->
+<section class="relative overflow-hidden bg-cream">
+  <!-- orange arch -->
+  <div class="absolute bottom-0 left-[13.3%] h-[106px] w-[74.4%] rounded-t-[60px] border-[36px] border-b-0 border-secondary md:rounded-t-[124px] md:border-[79px] md:border-b-0"></div>
+
+  <div class="relative mx-auto flex max-w-[1537px] flex-col lg:block lg:h-[581px]">
+    <div class="px-4 pt-10 sm:px-8 lg:absolute lg:top-[118px] lg:left-[7%] lg:w-[40%] lg:max-w-[520px] lg:p-0">
+      <h1 class="text-[clamp(2.5rem,4.2vw,4rem)] leading-[1.15] font-bold tracking-[-0.02em] max-lg:text-[clamp(2rem,7vw,3.25rem)]">
+        Get hired direct.<br><span class="text-primary">Pay no fees.</span>
+      </h1>
+      <p class="mt-4 max-w-[520px] font-body text-base font-medium lg:mt-6 text-sub lg:text-xl">Jobaira connects workers straight to employers. No agents in between, and no fees for workers.</p>
+    </div>
+
+    <!-- art: positions are percentages of the 800×581 Figma area -->
+    <div class="@container relative mx-auto mt-6 aspect-[800/581] w-full max-w-[800px] overflow-hidden lg:absolute lg:top-0 lg:right-0 lg:mt-0 lg:w-[52.05%]">
+      <div class="absolute top-[3.27%] left-[19.09%] h-[105.7%] w-[32.71%] bg-primary [clip-path:polygon(37.25%_0,100%_0,62.75%_100%,0_100%)]"></div>
+      <div class="absolute top-[3.27%] left-[42.66%] h-[105.7%] w-[32.71%] bg-[#1a1a98] [clip-path:polygon(37.25%_0,100%_0,62.75%_100%,0_100%)]"></div>
+      <div class="absolute top-[3.27%] left-[66.23%] h-[105.7%] w-[32.71%] bg-primary [clip-path:polygon(37.25%_0,100%_0,62.75%_100%,0_100%)]"></div>
+      <p class="absolute top-[10.07%] left-[33.39%] text-paper"><b class="block text-[3.84cqw] leading-[1.4] font-extrabold">₹0</b><span class="block font-body text-[1.92cqw]">fee for workers</span></p>
+      <p class="absolute top-[10.07%] left-[56.96%] text-paper"><b class="block text-[3.84cqw] leading-[1.4] font-extrabold">Direct</b><span class="block font-body text-[1.92cqw]">no agents</span></p>
+      <p class="absolute top-[10.07%] left-[79.1%] text-paper"><b class="block text-[3.84cqw] leading-[1.4] font-extrabold">Checked</b><span class="block font-body text-[1.92cqw]">employers</span></p>
+      <img src="assets/hero-subtract.svg" alt="" class="absolute top-[40.73%] left-[.73%] h-[10.64%] w-[8.45%]">
+      <div class="crop p-left top-[24.58%] left-[10.36%] h-[75.8%] w-[36.61%]"><img src="assets/hero-left.png" alt="A delivery worker"></div>
+      <div class="crop p-full top-[18.43%] left-[59.6%] h-[87.25%] w-[38.23%] rounded-t-full"><img src="assets/woman-or-delivery.png" alt="A smiling worker"></div>
+      <div class="crop p-elec top-[15.59%] left-[26.16%] h-[84.79%] w-[52.56%]"><img src="assets/electrician.png" alt="An electrician"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Search ===== -->
+<section class="relative z-10 mx-auto -mt-10 max-w-[997px] px-4">
+  <form id="search" class="flex flex-col gap-2 rounded-3xl border border-black/10 bg-paper p-2.5 shadow-[0_12px_32px_#14142914] md:h-20 md:flex-row md:rounded-full">
+    <label class="flex-1"><span class="sr-only">Trade or skill</span>
+      <input id="trade" class="h-full min-h-12 w-full rounded-full px-5 font-medium placeholder:text-grey" placeholder="Trade or skill, e.g. Driver"></label>
+    <label class="flex-1 border-[#e4e2dd] max-md:border-t md:max-w-[300px] md:border-l"><span class="sr-only">City</span>
+      <input id="city" class="h-full min-h-12 w-full rounded-full px-5 font-medium placeholder:text-grey" placeholder="City"></label>
+    <button class="btn-orange">Search jobs</button>
+  </form>
+  <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+    <span class="font-body text-sm font-medium text-grey">Popular:</span>
+    <button type="button" data-chip class="btn border border-grey/30 text-base hover:border-primary">Electrician</button>
+    <button type="button" data-chip class="btn border border-grey/30 text-base hover:border-primary">Plumber</button>
+    <button type="button" data-chip class="btn border border-grey/30 text-base hover:border-primary">Carpenter</button>
+    <button type="button" data-chip class="btn border border-grey/30 text-base hover:border-primary">Painter</button>
+  </div>
+</section>
+
+<!-- ===== Popular jobs ===== -->
+<section id="jobs" class="mx-auto mt-[75px] max-w-[1267px] px-4">
+  <div class="flex flex-wrap items-center justify-between gap-5">
+    <div class="flex-1 basis-80">
+      <h2 class="text-[clamp(1.6rem,4vw,2rem)] font-bold text-black">Popular Jobs in <span id="city-name" class="text-primary">Chennai</span></h2>
+      <p class="mt-3 font-body text-lg font-medium text-grey">Explore in-demand jobs across cities. Find the right opportunity, build your career, and get hired faster.</p>
+    </div>
+    <a href="#jobs" class="btn bg-primary text-base text-paper">See All<img src="assets/icon-right-white.svg" alt="" class="size-4"></a>
+  </div>
+  <div role="group" aria-label="City" class="mt-12 flex overflow-x-auto text-lg font-medium whitespace-nowrap">
+    <button data-city="Chennai" aria-pressed="true" class="border-b-[3px] border-transparent p-5 aria-pressed:border-primary aria-pressed:font-bold">Recommended (Chennai)</button>
+    <button data-city="Bangalore" aria-pressed="false" class="border-b-[3px] border-transparent p-5 aria-pressed:border-primary aria-pressed:font-bold">In Bangalore</button>
+    <button data-city="Delhi" aria-pressed="false" class="border-b-[3px] border-transparent p-5 aria-pressed:border-primary aria-pressed:font-bold">In Delhi</button>
+    <button data-city="Chandigarh" aria-pressed="false" class="border-b-[3px] border-transparent p-5 aria-pressed:border-primary aria-pressed:font-bold">In Chandigarh</button>
+  </div>
+  <div id="job-grid" class="mt-6 grid gap-7 max-sm:-mx-4 max-sm:auto-cols-[78%] max-sm:grid-flow-col max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:scroll-px-4 max-sm:gap-4 max-sm:px-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+</section>
+
+<!-- ===== Hire banner ===== -->
+<section id="hire" class="mx-auto mt-[65px] max-w-[1440px] px-4">
+  <div class="flex flex-col items-start gap-6 rounded-3xl bg-primary p-7 text-paper md:flex-row md:items-center md:justify-between md:p-12">
+    <div>
+      <h2 class="text-[clamp(1.75rem,4vw,2.25rem)] font-bold">Hire workers directly.</h2>
+      <p class="mt-2.5 font-body text-lg font-medium text-[#dadaf5]">Post a vacancy and talk to workers yourself. Our staff check your company before your jobs go live.</p>
+    </div>
+    <a href="#" class="btn-orange min-h-[57px] shrink-0">Post a job<img src="assets/icon-right.svg" alt="" class="size-4"></a>
+  </div>
+</section>
+
+<!-- ===== Why Jobaira ===== -->
+<section class="mx-auto max-w-[1323px] px-4 py-16 lg:pt-[109px] lg:pb-[88px]">
+  <div class="mx-auto max-w-[805px] text-center">
+    <span class="inline-block rounded-full bg-primary/20 px-5 py-2.5 text-lg font-bold text-primary">Why Jobaira</span>
+    <h2 class="mt-6 text-[clamp(2rem,5vw,3rem)] leading-[1.17] font-bold tracking-[-0.03em] text-balance">Built for workers who've been cheated before.</h2>
+    <p class="mt-3 font-body text-lg font-medium text-grey">Every employer is checked by our staff before their jobs go live. No middlemen: that's not a marketing line, it's how Jobaira works.</p>
+  </div>
+
+  <div class="mx-auto mt-[59px] grid items-start gap-5 max-md:max-w-[420px] md:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-5">
+      <article class="@container relative aspect-[417/244] overflow-hidden rounded-[20px] bg-cream">
+        <div class="absolute top-[46.65%] left-[7.47%] w-[73%]">
+          <h3 class="text-[5.76cqw] font-bold">No agents</h3>
+          <p class="mt-[2.6cqw] font-body text-[4.32cqw] leading-snug font-medium tracking-[.02em] text-grey">Talk to employers directly. Nobody takes a cut.</p>
+        </div>
+      </article>
+      <article class="@container relative aspect-[417/332] overflow-hidden rounded-[20px] bg-secondary">
+        <div class="absolute top-[29.18%] left-[35.69%] h-[110.31%] w-[68.39%] rounded-t-[48.42cqw] bg-white/40"></div>
+        <div class="crop p-cook top-[8.23%] left-[35.69%] h-[104.36%] w-[70.92%] mix-blend-luminosity"><img src="assets/cook.png" alt="A chef giving a thumbs up"></div>
+        <p class="absolute top-[8.23%] left-[5.86%] font-bold"><span class="block text-[15.35cqw] leading-[1.15]">₹0</span><span class="block text-[5.76cqw]">to join</span></p>
+        <p class="absolute top-[72.95%] left-[5.49%] w-[40%] font-body text-[4.32cqw] leading-snug font-medium text-paper">Free for workers. Always.</p>
+      </article>
+    </div>
+
+    <article class="@container relative aspect-[417/596] overflow-hidden rounded-[20px] bg-cream">
+      <p class="absolute top-[11.44%] left-[8.55%] w-[74%] font-body text-[4.32cqw] leading-snug font-medium text-grey">Every employer is checked by our staff before their jobs go live.</p>
+      <div class="absolute top-[41.74%] left-[21.15%] h-[17.57%] w-[32.23%] bg-primary/50"></div>
+      <div class="absolute top-[41.74%] left-[45.17%] h-[17.57%] w-[32.23%] bg-secondary/50"></div>
+      <div class="absolute top-[38.59%] left-[14.27%] h-[61.45%] w-[68.39%] rounded-t-[48.42cqw] bg-[#e6e6e6]"></div>
+      <div class="crop p-left top-[53.79%] left-[-4%] h-[46.25%] w-[43.97%]"><img src="assets/hero-left.png" alt=""></div>
+      <div class="crop p-full top-[50.05%] left-[55.12%] h-[53.23%] w-[45.91%] rounded-t-full"><img src="assets/woman-or-delivery.png" alt=""></div>
+      <div class="crop p-elec top-[48.31%] left-[14.96%] h-[51.73%] w-[63.11%]"><img src="assets/electrician.png" alt="Three verified workers"></div>
+      <img src="assets/badge.svg" alt="Trusted" class="absolute top-[29.71%] left-[30.53%] w-[35.87%]">
+      <img src="assets/pill-data.png" alt="Data never sold" class="absolute top-[84.17%] left-[5.9%] w-[26.62%]">
+      <img src="assets/pill-checked.png" alt="Checked employers" class="absolute top-[91.23%] left-[59.54%] w-[33.49%]">
+    </article>
+
+    <div class="grid gap-5 md:max-lg:col-span-2 md:max-lg:grid-cols-2">
+      <article class="@container relative aspect-[417/332] overflow-hidden rounded-[20px] bg-primary text-paper">
+        <div class="absolute top-[29.18%] left-[35.69%] h-[110.31%] w-[68.39%] rounded-t-[48.42cqw] bg-white/40"></div>
+        <div class="crop p-driver top-0 left-[43.81%] h-[104.36%] w-[70.92%] mix-blend-luminosity"><img src="assets/driver.png" alt="A driver in uniform"></div>
+        <p class="absolute top-[8.23%] left-[5.86%] font-bold"><span class="block text-[15.35cqw] leading-[1.15]">10+</span><span class="block text-[5.76cqw]">Cities</span></p>
+        <p class="absolute top-[72.95%] left-[5.49%] w-[40%] font-body text-[4.32cqw] leading-snug font-medium">Find &amp; post job anywhere</p>
+      </article>
+      <article class="@container relative aspect-[417/244] overflow-hidden rounded-[20px] bg-cream">
+        <div class="absolute top-[36%] left-[8.63%] w-[74%]">
+          <h3 class="text-[5.76cqw] font-bold">Simple login</h3>
+          <p class="mt-[2.6cqw] font-body text-[4.32cqw] leading-snug font-medium tracking-[.02em] text-grey">Just your mobile number and an OTP. Apply with 4 details: name, date of birth, trade and city.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Testimonials ===== -->
+<section class="bg-paper px-4 py-14">
+  <div class="mx-auto grid max-w-[1383px] gap-12 lg:grid-cols-[552px_1fr] lg:gap-[91px]">
+    <div class="flex flex-col justify-between gap-12 lg:py-8">
+      <div>
+        <span class="inline-block rounded-full bg-primary/20 px-5 py-3 text-base font-bold text-primary">Testimonials</span>
+        <h2 class="mt-6 text-[clamp(2rem,4vw,3.375rem)] leading-[1.15] font-bold tracking-[-0.025em] text-balance">Trusted by workers and employers</h2>
+        <p class="mt-5 max-w-md font-body text-xl leading-8 font-medium text-sub">Hear from people who hired, and got hired, with no agent in between.</p>
+        <a href="#" class="btn-orange mt-6 min-h-[55px]">Post a Job<img src="assets/icon-right.svg" alt="" class="size-4"></a>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold">Employers hiring on Jobaira</h3>
+        <div class="mt-3.5 grid grid-cols-3 gap-3 font-body text-sm font-medium text-sub sm:text-base">
+          <span class="grid h-[66px] place-items-center rounded-2xl border-2 border-dashed border-grey/30 text-center">Employer logo</span>
+          <span class="grid h-[66px] place-items-center rounded-2xl border-2 border-dashed border-grey/30 text-center">Employer logo</span>
+          <span class="grid h-[66px] place-items-center rounded-2xl border-2 border-dashed border-grey/30 text-center">Employer logo</span>
+        </div>
+      </div>
+    </div>
+    <!-- auto-scrolling columns, pause on hover -->
+    <div class="grid h-[600px] grid-cols-1 gap-7 overflow-hidden [mask-image:linear-gradient(transparent,#000_7%,#000_93%,transparent)] sm:grid-cols-2 lg:h-[807px]">
+      <div id="col-a" class="animate-up hover:[animation-play-state:paused]"></div>
+      <div id="col-b" class="animate-up [animation-delay:-20s] hover:[animation-play-state:paused] max-sm:hidden"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== CTA + footer ===== -->
+<footer id="contact" class="bg-linear-to-t from-[#f1eff8] from-55% to-white pt-5">
+  <div class="px-4">
+    <div class="mx-auto max-w-[1280px] rounded-[32px] bg-primary px-6 py-12 text-center text-paper md:rounded-[64px]">
+      <h2 class="mx-auto max-w-[460px] text-[clamp(2.25rem,6vw,4rem)] leading-[1.125] font-semibold tracking-[-0.02em] text-balance">Your next job starts here.</h2>
+      <p class="mt-6 font-body text-lg font-medium md:text-xl">Find work directly, or hire workers yourself. No agents in between.</p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3.5 md:mt-[75px]">
+        <a href="#jobs" class="btn-orange min-h-[55px]">Find a Job<img src="assets/icon-right.svg" alt="" class="size-4"></a>
+        <a href="#hire" class="btn min-h-[55px] border border-paper hover:bg-white/10">Post a Job<img src="assets/icon-right-white.svg" alt="" class="size-4"></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative z-10 mx-auto grid max-w-[1537px] gap-10 px-6 pt-16 md:px-[70px] lg:grid-cols-[1fr_auto] lg:pt-[141px]">
+    <div>
+      <div class="flex items-center gap-3">
+        <img src="assets/logo-mark.svg" alt="" class="h-[52px] w-[46px]">
+        <img src="assets/logo-word.svg" alt="Jobaira" class="h-[30px] w-[137px]">
+      </div>
+      <p class="mt-4 font-body text-xl font-medium text-[#454558]">Workers and employers, connected directly.</p>
+    </div>
+    <div class="grid grid-cols-2 gap-6 font-body text-sm font-medium text-[#454558] md:grid-cols-[repeat(3,150px)_auto]">
+      <div>
+        <h3 class="h-9 font-head text-base font-bold text-ink">Explore</h3>
+        <a href="#" class="flex min-h-11 items-center">Home</a><a href="#jobs" class="flex min-h-11 items-center">Jobs</a><a href="#hire" class="flex min-h-11 items-center">For employers</a><a href="#contact" class="flex min-h-11 items-center">Contact</a>
+      </div>
+      <div>
+        <h3 class="h-9 font-head text-base font-bold text-ink">Support</h3>
+        <a href="#" class="flex min-h-11 items-center">Login</a><a href="#" class="flex min-h-11 items-center">Post a job</a><a href="https://wa.me/919092991655" class="flex min-h-11 items-center">Chat on WhatsApp</a>
+      </div>
+      <div>
+        <h3 class="h-9 font-head text-base font-bold text-ink">Legal</h3>
+        <a href="#" class="flex min-h-11 items-center">Terms</a><a href="#" class="flex min-h-11 items-center">Privacy Notice</a>
+      </div>
+      <div>
+        <h3 class="h-9 font-head text-base font-bold text-ink">Contact</h3>
+        <a href="tel:+919092991655" class="flex min-h-11 items-center gap-2"><img src="assets/icon-phone.svg" alt="" class="size-[18px]">+91 90929 91655</a>
+        <a href="mailto:teams@jobaira.com" class="flex min-h-11 items-center gap-2"><img src="assets/icon-mail.svg" alt="" class="size-[18px]">teams@jobaira.com</a>
+        <p>Monday to Sunday<br>9:00 am to 9:00 pm IST</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative z-10 mx-auto mt-12 flex max-w-[1333px] flex-wrap justify-between gap-2 border-t border-grey px-6 py-5 font-body text-sm font-medium text-[#454558] md:mx-8 xl:mx-auto">
+    <p>© 2027 Jobaira, All rights reserved.</p>
+    <p>Made for workers in India</p>
+  </div>
+
+  <div class="relative -mt-4 md:-mt-[15.5vw]">
+    <img src="assets/footer.png" alt="Workers walking towards a city at sunrise" class="block h-[320px] w-full object-cover object-bottom md:h-auto">
+    <div class="absolute inset-x-0 top-0 h-[12%] bg-linear-to-b from-[#f1eff8] to-transparent"></div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  const menuBtn = document.getElementById('menu-btn');
+  const menu = document.getElementById('menu');
+  menuBtn.onclick = () => {
+    const open = !menu.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', open);
+  };
+  menu.onclick = () => { menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', false); };
+
+  // job cards
+  const jobs = [
+    ['Electrician', 'Wiring and maintenance work.', 'electrician', 'p-elec', 'bg-secondary/50'],
+    ['Cook', 'Kitchen work in hotels and canteens.', 'cook', 'p-cook', 'bg-primary/50'],
+    ['Delivery Partner', 'Deliver parcels and orders in your city.', 'woman-or-delivery', 'p-full', 'bg-secondary/50'],
+    ['Driver', 'Company cars, trucks and city routes.', 'driver', 'p-driver', 'bg-primary/50'],
+  ];
+  document.getElementById('job-grid').innerHTML = jobs.map(([title, text, img, crop, tint]) => `
+    <a href="#jobs" class="@container group relative block aspect-[282/381] snap-start overflow-hidden rounded-2xl bg-cream">
+      <div class="absolute top-[59.29%] left-[27.07%] h-[43.9%] w-[76.15%] ${tint}"></div>
+      <img src="assets/card-corner.svg" alt="" class="absolute top-0 right-0 w-[29.82%]">
+      <div class="crop ${crop} top-[18.46%] left-[30.53%] h-[90.94%] w-[104.87%] mix-blend-luminosity transition-transform duration-500 group-hover:scale-105"><img src="assets/${img}.png" alt=""></div>
+      <div class="absolute top-[6.56%] left-[6.7%] w-[72%]">
+        <h3 class="text-[8.51cqw] font-bold text-primary">${title}</h3>
+        <p class="mt-1 font-body text-[4.96cqw] leading-tight font-medium text-sub">${text}</p>
+      </div>
+      <img src="assets/card-arrow.svg" alt="" class="absolute top-[89.76%] left-[8.09%] w-[9.57%]">
+    </a>`).join('');
+
+  // city tabs, popular chips, search
+  function showCity(name) {
+    document.getElementById('city-name').textContent = name;
+    document.querySelectorAll('[data-city]').forEach(b => b.setAttribute('aria-pressed', b.dataset.city === name));
+  }
+  document.querySelectorAll('[data-city]').forEach(b => b.onclick = () => showCity(b.dataset.city));
+  document.querySelectorAll('[data-chip]').forEach(b => b.onclick = () => document.getElementById('trade').value = b.textContent);
+  document.getElementById('search').onsubmit = e => {
+    e.preventDefault();
+    const typed = document.getElementById('city').value.trim().toLowerCase();
+    const match = [...document.querySelectorAll('[data-city]')].find(b => b.dataset.city.toLowerCase() === typed);
+    if (match) showCity(match.dataset.city);
+    document.getElementById('jobs').scrollIntoView();
+  };
+
+  // testimonials
+  const maya = ['Worker', 'Maya Chen', 'Electrician · Portland'];
+  const jordan = ['Employer', 'Jordan Lee', 'Brightline Electric · Portland'];
+  const check = 'The company check was clear. We confirmed the business details and spoke with the listed contact before moving forward.';
+  const referred = 'I found the job through a former coworker who recommended me to the hiring team.';
+  const card = ([role, name, meta], quote) => {
+    const tint = role === 'Worker' ? 'bg-secondary/20' : 'bg-primary/20';
+    return `<figure class="mb-5 rounded-[32px] bg-cream p-[7px]">
+      <blockquote class="flex min-h-[281px] flex-col items-start justify-between gap-5 rounded-[28px] bg-paper p-7 shadow-[0_8px_22px_#14142b12]">
+        <span class="rounded-full px-4 py-2 text-sm font-bold ${tint}">${role}</span>
+        <p class="text-[21px] leading-[31px] font-medium tracking-[-0.015em] text-sub">${quote}</p>
+      </blockquote>
+      <figcaption class="flex h-[91px] items-center gap-3.5 px-5">
+        <span class="grid size-[55px] shrink-0 place-items-center rounded-full ${tint}"><img src="assets/icon-person.svg" alt="" class="size-[26px]"></span>
+        <span><b class="block text-[19px]">${name}</b><span class="font-body text-[15px] font-medium text-sub">${meta}</span></span>
+      </figcaption>
+    </figure>`;
+  };
+  const fill = (id, list) => {
+    const html = list.join('');
+    // second copy makes the loop seamless
+    document.getElementById(id).innerHTML = `<div>${html}</div><div aria-hidden="true">${html}</div>`;
+  };
+  fill('col-a', [card(maya, referred), card(jordan, 'Hiring directly was straightforward. We spoke with Maya, checked her experience, and agreed on the role and start date.'), card(maya, referred)]);
+  fill('col-b', [card(jordan, check), card(maya, 'No one asked me to pay a fee to apply or get the job.'), card(jordan, check)]);
+</script>
+</body>
+</html>
