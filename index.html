@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jobaira: Get hired direct. Pay no fees.</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <style type="text/tailwindcss">
   @theme {
@@ -16,8 +16,8 @@
     --color-grey: #989898;
     --color-cream: #f7f5f0;
     --color-paper: #fefefe;
-    --font-head: "Manrope", sans-serif;
-    --font-body: "Space Grotesk", sans-serif;
+    --font-head: "Manrope", "Noto Sans Devanagari", sans-serif;
+    --font-body: "Space Grotesk", "Noto Sans Devanagari", sans-serif;
     --animate-up: up 40s linear infinite;
     @keyframes up { to { transform: translateY(-50%); } }
   }
@@ -51,6 +51,9 @@
   .reveal    { opacity: 0; }
   .reveal.in { animation: reveal .7s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes reveal { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+  /* Hindi: tight letter and line spacing breaks Devanagari marks */
+  html:lang(hi) * { letter-spacing: 0 !important; }
+  html:lang(hi) :is(h1, h2) { line-height: 1.35; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .animate-up { animation: none; }
@@ -76,9 +79,15 @@
       </ul>
     </div>
     <div class="flex items-center gap-2.5">
-      <button type="button" class="btn hidden px-3 font-medium sm:inline-flex">
-        <img src="assets/icon-globe.svg" alt="" class="size-4">English<img src="assets/icon-down.svg" alt="" class="size-4">
-      </button>
+      <div class="relative hidden sm:block">
+        <button id="lang-btn" type="button" class="btn px-3 font-medium" aria-expanded="false" aria-controls="lang-list">
+          <img src="assets/icon-globe.svg" alt="" class="size-4"><span id="lang-label">English</span><img src="assets/icon-down.svg" alt="" class="size-4">
+        </button>
+        <div id="lang-list" class="invisible absolute top-full right-0 mt-2 w-36 -translate-y-2 rounded-2xl border border-black/5 bg-paper p-1.5 opacity-0 shadow-[0_12px_30px_#14142926] transition-all duration-200 data-open:visible data-open:translate-y-0 data-open:opacity-100">
+          <button type="button" data-lang="en" lang="en" class="block w-full rounded-xl px-4 py-2.5 text-left aria-pressed:bg-primary/10 aria-pressed:font-bold aria-pressed:text-primary">English</button>
+          <button type="button" data-lang="hi" lang="hi" class="block w-full rounded-xl px-4 py-2.5 text-left aria-pressed:bg-primary/10 aria-pressed:font-bold aria-pressed:text-primary">हिन्दी</button>
+        </div>
+      </div>
       <button type="button" class="btn-orange max-lg:hidden"><img src="assets/icon-user.svg" alt="" class="size-4">Login</button>
       <button id="menu-btn" type="button" class="grid size-12 place-items-center rounded-full border border-grey/30 lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="menu">
         <span class="h-0.5 w-5 bg-ink shadow-[0_6px_0_var(--color-ink),0_-6px_0_var(--color-ink)]"></span>
@@ -90,6 +99,10 @@
     <li><a href="#jobs" class="block py-3">Find a Job</a></li>
     <li><a href="#hire" class="block py-3">Hire an Employee</a></li>
     <li><a href="#contact" class="block py-3">Contact</a></li>
+    <li class="grid grid-cols-2 gap-2 pt-2 sm:hidden">
+      <button type="button" data-lang="en" lang="en" class="btn border border-grey/30 text-base aria-pressed:border-primary aria-pressed:text-primary">English</button>
+      <button type="button" data-lang="hi" lang="hi" class="btn border border-grey/30 text-base aria-pressed:border-primary aria-pressed:text-primary">हिन्दी</button>
+    </li>
     <li class="py-3"><button type="button" class="btn-orange w-full"><img src="assets/icon-user.svg" alt="" class="size-4">Login</button></li>
   </ul>
 </header>
@@ -146,7 +159,7 @@
 <section id="jobs" class="mx-auto mt-[75px] flex max-w-[1267px] flex-col px-4">
   <div class="flex flex-wrap items-center justify-between gap-5 max-sm:contents">
     <div class="flex-1 basis-80 max-sm:flex-none">
-      <h2 class="text-[clamp(1.6rem,4vw,2rem)] font-bold text-black">Popular Jobs in <span id="city-name" class="text-primary">Chennai</span></h2>
+      <h2 class="text-[clamp(1.6rem,4vw,2rem)] font-bold text-black"><span id="title-before">Popular Jobs in </span><span id="city-name" class="text-primary">Chennai</span><span id="title-after"></span></h2>
       <p class="subtext mt-3 font-body text-lg font-medium text-grey">Explore in-demand jobs across cities. Find the right opportunity, build your career, and get hired faster.</p>
     </div>
     <a href="#jobs" class="btn bg-primary text-base text-paper max-sm:order-last max-sm:mt-6 max-sm:self-center">See All<img src="assets/icon-right-white.svg" alt="" class="size-4"></a>
@@ -344,7 +357,8 @@
 
   // city tabs, popular chips, search
   function showCity(name) {
-    document.getElementById('city-name').textContent = name;
+    city = name;
+    translate();
     document.querySelectorAll('[data-city]').forEach(b => b.setAttribute('aria-pressed', b.dataset.city === name));
   }
   document.querySelectorAll('[data-city]').forEach(b => b.onclick = () => showCity(b.dataset.city));
@@ -352,7 +366,7 @@
   document.getElementById('search').onsubmit = e => {
     e.preventDefault();
     const typed = document.getElementById('city').value.trim().toLowerCase();
-    const match = [...document.querySelectorAll('[data-city]')].find(b => b.dataset.city.toLowerCase() === typed);
+    const match = [...document.querySelectorAll('[data-city]')].find(b => [b.dataset.city.toLowerCase(), hindi[b.dataset.city]].includes(typed));
     if (match) showCity(match.dataset.city);
     document.getElementById('jobs').scrollIntoView();
   };
@@ -404,6 +418,135 @@
     }, { threshold: 0.12 });
     targets.forEach(el => { el.classList.add('reveal'); observer.observe(el); });
   }
+
+  // language switch: Hindi text is written here, keyed by the English on the page
+  var city = 'Chennai';
+  var lang = 'en';
+  var hindi = {
+    'Home': 'होम',
+    'Find a Job': 'नौकरी खोजें',
+    'Hire an Employee': 'कर्मचारी रखें',
+    'Contact': 'संपर्क',
+    'Login': 'लॉग इन',
+    'Get hired direct.': 'सीधे नौकरी पाएँ।',
+    'Pay no fees.': 'कोई फ़ीस नहीं।',
+    'Jobaira connects workers straight to employers. No agents in between, and no fees for workers.': 'Jobaira कामगारों को सीधे नियोक्ताओं से जोड़ता है। बीच में कोई एजेंट नहीं, और कामगारों से कोई फ़ीस नहीं।',
+    'fee for workers': 'कामगारों की फ़ीस',
+    'Direct': 'सीधा',
+    'no agents': 'कोई एजेंट नहीं',
+    'Checked': 'जाँचे हुए',
+    'employers': 'नियोक्ता',
+    'Trade or skill': 'काम या हुनर',
+    'Trade or skill, e.g. Driver': 'काम या हुनर, जैसे ड्राइवर',
+    'City': 'शहर',
+    'Search jobs': 'नौकरी खोजें',
+    'Popular:': 'लोकप्रिय:',
+    'Electrician': 'इलेक्ट्रीशियन',
+    'Plumber': 'प्लंबर',
+    'Carpenter': 'बढ़ई',
+    'Painter': 'पेंटर',
+    'Explore in-demand jobs across cities. Find the right opportunity, build your career, and get hired faster.': 'अलग-अलग शहरों में माँग वाली नौकरियाँ देखें। सही अवसर चुनें, करियर बनाएँ और जल्दी काम पाएँ।',
+    'See All': 'सभी देखें',
+    'Recommended (Chennai)': 'आपके लिए (चेन्नई)',
+    'In Bangalore': 'बेंगलुरु में',
+    'In Delhi': 'दिल्ली में',
+    'In Chandigarh': 'चंडीगढ़ में',
+    'Chennai': 'चेन्नई',
+    'Bangalore': 'बेंगलुरु',
+    'Delhi': 'दिल्ली',
+    'Chandigarh': 'चंडीगढ़',
+    'Wiring and maintenance work.': 'वायरिंग और रखरखाव का काम।',
+    'Cook': 'रसोइया',
+    'Kitchen work in hotels and canteens.': 'होटल और कैंटीन में रसोई का काम।',
+    'Delivery Partner': 'डिलीवरी पार्टनर',
+    'Deliver parcels and orders in your city.': 'अपने शहर में पार्सल और ऑर्डर पहुँचाएँ।',
+    'Driver': 'ड्राइवर',
+    'Company cars, trucks and city routes.': 'कंपनी की गाड़ियाँ, ट्रक और शहर के रूट।',
+    'Hire workers directly.': 'कामगार सीधे रखें।',
+    'Post a vacancy and talk to workers yourself. Our staff check your company before your jobs go live.': 'नौकरी डालें और कामगारों से खुद बात करें। नौकरी दिखने से पहले हमारी टीम आपकी कंपनी की जाँच करती है।',
+    'Post a job': 'नौकरी डालें',
+    'Post a Job': 'नौकरी डालें',
+    'Why Jobaira': 'Jobaira क्यों',
+    "Built for workers who've been cheated before.": 'उन कामगारों के लिए, जिनके साथ पहले धोखा हुआ है।',
+    "Every employer is checked by our staff before their jobs go live. No middlemen: that's not a marketing line, it's how Jobaira works.": 'हर नियोक्ता की नौकरी दिखने से पहले हमारी टीम उसकी जाँच करती है। कोई बिचौलिया नहीं: यह सिर्फ़ विज्ञापन की बात नहीं, Jobaira ऐसे ही काम करता है।',
+    'No agents': 'कोई एजेंट नहीं',
+    'Talk to employers directly. Nobody takes a cut.': 'नियोक्ता से सीधे बात करें। कोई हिस्सा नहीं काटता।',
+    'to join': 'जुड़ने की फ़ीस',
+    'Free for workers. Always.': 'कामगारों के लिए हमेशा मुफ़्त।',
+    'Every employer is checked by our staff before their jobs go live.': 'नौकरी दिखने से पहले हमारी टीम हर नियोक्ता की जाँच करती है।',
+    'Cities': 'शहर',
+    'Find & post job anywhere': 'कहीं भी नौकरी खोजें और डालें',
+    'Simple login': 'आसान लॉग इन',
+    'Just your mobile number and an OTP. Apply with 4 details: name, date of birth, trade and city.': 'बस मोबाइल नंबर और OTP। 4 जानकारी से आवेदन करें: नाम, जन्म तिथि, काम और शहर।',
+    'Testimonials': 'लोगों के अनुभव',
+    'Trusted by workers and employers': 'कामगारों और नियोक्ताओं का भरोसा',
+    'Hear from people who hired, and got hired, with no agent in between.': 'उन लोगों से सुनिए जिन्होंने बिना एजेंट के काम दिया और काम पाया।',
+    'Employers hiring on Jobaira': 'Jobaira पर भर्ती करने वाले नियोक्ता',
+    'Employer logo': 'नियोक्ता का लोगो',
+    'Worker': 'कामगार',
+    'Employer': 'नियोक्ता',
+    'Maya Chen': 'माया चेन',
+    'Jordan Lee': 'जॉर्डन ली',
+    'Electrician · Portland': 'इलेक्ट्रीशियन · पोर्टलैंड',
+    'Brightline Electric · Portland': 'ब्राइटलाइन इलेक्ट्रिक · पोर्टलैंड',
+    'I found the job through a former coworker who recommended me to the hiring team.': 'मुझे यह नौकरी एक पुराने साथी से मिली, जिसने भर्ती टीम से मेरी सिफ़ारिश की।',
+    'Hiring directly was straightforward. We spoke with Maya, checked her experience, and agreed on the role and start date.': 'सीधे भर्ती करना आसान था। हमने माया से बात की, उनका अनुभव जाँचा, और काम व शुरू करने की तारीख तय की।',
+    'The company check was clear. We confirmed the business details and spoke with the listed contact before moving forward.': 'कंपनी की जाँच साफ़ थी। आगे बढ़ने से पहले हमने कारोबार की जानकारी पक्की की और दिए गए संपर्क से बात की।',
+    'No one asked me to pay a fee to apply or get the job.': 'आवेदन करने या नौकरी पाने के लिए किसी ने मुझसे पैसे नहीं माँगे।',
+    'Your next job starts here.': 'आपकी अगली नौकरी यहीं से।',
+    'Find work directly, or hire workers yourself. No agents in between.': 'सीधे काम खोजें या खुद कामगार रखें। बीच में कोई एजेंट नहीं।',
+    'Workers and employers, connected directly.': 'कामगार और नियोक्ता, सीधे जुड़े।',
+    'Explore': 'देखें',
+    'Jobs': 'नौकरियाँ',
+    'For employers': 'नियोक्ताओं के लिए',
+    'Support': 'सहायता',
+    'Chat on WhatsApp': 'WhatsApp पर बात करें',
+    'Legal': 'कानूनी',
+    'Terms': 'शर्तें',
+    'Privacy Notice': 'गोपनीयता सूचना',
+    'Monday to Sunday': 'सोमवार से रविवार',
+    '9:00 am to 9:00 pm IST': 'सुबह 9 से रात 9 बजे (IST)',
+    '© 2027 Jobaira, All rights reserved.': '© 2027 Jobaira, सर्वाधिकार सुरक्षित।',
+    'Made for workers in India': 'भारत के कामगारों के लिए',
+  };
+  const english = new WeakMap();   // original text of everything we change
+  function swap(owner, key, value) {
+    const saved = english.get(owner) || english.set(owner, {}).get(owner);
+    saved[key] ??= value;
+    const clean = saved[key].replace(/\s+/g, ' ').trim();
+    if (lang === 'en' || !hindi[clean]) return saved[key];
+    return saved[key].match(/^\s*/)[0] + hindi[clean] + saved[key].match(/\s*$/)[0];
+  }
+  function translate() {
+    const skip = '#city-name, #title-before, #title-after, #lang-label, [data-lang], script, style';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node; (node = walker.nextNode());) {
+      if (!node.parentElement.closest(skip) && node.data.trim()) node.data = swap(node, 'text', node.data);
+    }
+    document.querySelectorAll('[placeholder]').forEach(el => el.placeholder = swap(el, 'placeholder', el.placeholder));
+    const hi = lang === 'hi';
+    document.getElementById('title-before').textContent = hi ? '' : 'Popular Jobs in ';
+    document.getElementById('city-name').textContent = hi ? hindi[city] : city;
+    document.getElementById('title-after').textContent = hi ? ' में लोकप्रिय नौकरियाँ' : '';
+    document.getElementById('lang-label').textContent = hi ? 'हिन्दी' : 'English';
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    document.documentElement.lang = lang;
+    document.title = hi ? 'Jobaira: सीधे नौकरी पाएँ। कोई फ़ीस नहीं।' : 'Jobaira: Get hired direct. Pay no fees.';
+  }
+
+  const langBtn = document.getElementById('lang-btn');
+  const langList = document.getElementById('lang-list');
+  const showList = open => { langList.toggleAttribute('data-open', open); langBtn.setAttribute('aria-expanded', open); };
+  langBtn.onclick = () => showList(!langList.hasAttribute('data-open'));
+  addEventListener('click', e => { if (!langBtn.contains(e.target)) showList(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') showList(false); });
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem('lang', lang); } catch {}
+    translate();
+  }));
+  try { lang = localStorage.getItem('lang') === 'hi' ? 'hi' : 'en'; } catch {}
+  translate();
 </script>
 </body>
 </html>
