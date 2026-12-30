@@ -43,6 +43,10 @@
   .p-cook img    { height:108.72%; width:116.75%; left:-13.05%; top:-4.36%; }
   .p-driver img  { height:207.92%; width:168.92%; left:-38.82%; top:6.93%; }
   .p-full img    { height:100%; width:100%; left:0; top:0; object-fit:cover; }
+  /* phones: one size, line spacing and letter spacing for all subtext */
+  @media (width < 40rem) {
+    .subtext { font-size: 15px; line-height: 1.375; letter-spacing: -0.025em; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .animate-up { animation: none; }
@@ -96,7 +100,7 @@
       <h1 class="text-[clamp(2.5rem,4.2vw,4rem)] leading-[1.15] font-bold tracking-[-0.02em] max-lg:text-[clamp(2rem,7vw,3.25rem)]">
         Get hired direct.<br><span class="text-primary">Pay no fees.</span>
       </h1>
-      <p class="mt-4 max-w-[520px] font-body text-base font-medium lg:mt-6 text-sub lg:text-xl">Jobaira connects workers straight to employers. No agents in between, and no fees for workers.</p>
+      <p class="subtext mt-4 max-w-[520px] font-body text-base font-medium lg:mt-6 text-sub lg:text-xl">Jobaira connects workers straight to employers. No agents in between, and no fees for workers.</p>
     </div>
 
     <!-- art: positions are percentages of the 800×581 Figma area -->
@@ -134,21 +138,21 @@
 </section>
 
 <!-- ===== Popular jobs ===== -->
-<section id="jobs" class="mx-auto mt-[75px] max-w-[1267px] px-4">
-  <div class="flex flex-wrap items-center justify-between gap-5">
-    <div class="flex-1 basis-80">
+<section id="jobs" class="mx-auto mt-[75px] flex max-w-[1267px] flex-col px-4">
+  <div class="flex flex-wrap items-center justify-between gap-5 max-sm:contents">
+    <div class="flex-1 basis-80 max-sm:flex-none">
       <h2 class="text-[clamp(1.6rem,4vw,2rem)] font-bold text-black">Popular Jobs in <span id="city-name" class="text-primary">Chennai</span></h2>
-      <p class="mt-3 font-body text-lg font-medium text-grey">Explore in-demand jobs across cities. Find the right opportunity, build your career, and get hired faster.</p>
+      <p class="subtext mt-3 font-body text-lg font-medium text-grey">Explore in-demand jobs across cities. Find the right opportunity, build your career, and get hired faster.</p>
     </div>
-    <a href="#jobs" class="btn bg-primary text-base text-paper">See All<img src="assets/icon-right-white.svg" alt="" class="size-4"></a>
+    <a href="#jobs" class="btn bg-primary text-base text-paper max-sm:order-last max-sm:mt-6 max-sm:self-center">See All<img src="assets/icon-right-white.svg" alt="" class="size-4"></a>
   </div>
-  <div role="group" aria-label="City" class="mt-12 flex overflow-x-auto text-lg font-medium whitespace-nowrap">
-    <button data-city="Chennai" aria-pressed="true" class="border-b-[3px] border-transparent p-5 aria-pressed:border-primary aria-pressed:font-bold">Recommended (Chennai)</button>
-    <button data-city="Bangalore" aria-pressed="false" class="border-b-[3px] border-transparent p-5 aria-pressed:border-primary aria-pressed:font-bold">In Bangalore</button>
-    <button data-city="Delhi" aria-pressed="false" class="border-b-[3px] border-transparent p-5 aria-pressed:border-primary aria-pressed:font-bold">In Delhi</button>
-    <button data-city="Chandigarh" aria-pressed="false" class="border-b-[3px] border-transparent p-5 aria-pressed:border-primary aria-pressed:font-bold">In Chandigarh</button>
+  <div role="group" aria-label="City" class="mt-12 flex shrink-0 overflow-x-auto max-sm:mt-6 max-sm:text-sm text-lg font-medium whitespace-nowrap">
+    <button data-city="Chennai" aria-pressed="true" class="border-b-[3px] border-transparent p-5 max-sm:px-3 max-sm:py-3 aria-pressed:border-primary aria-pressed:font-bold">Recommended (Chennai)</button>
+    <button data-city="Bangalore" aria-pressed="false" class="border-b-[3px] border-transparent p-5 max-sm:px-3 max-sm:py-3 aria-pressed:border-primary aria-pressed:font-bold">In Bangalore</button>
+    <button data-city="Delhi" aria-pressed="false" class="border-b-[3px] border-transparent p-5 max-sm:px-3 max-sm:py-3 aria-pressed:border-primary aria-pressed:font-bold">In Delhi</button>
+    <button data-city="Chandigarh" aria-pressed="false" class="border-b-[3px] border-transparent p-5 max-sm:px-3 max-sm:py-3 aria-pressed:border-primary aria-pressed:font-bold">In Chandigarh</button>
   </div>
-  <div id="job-grid" class="mt-6 grid gap-7 max-sm:-mx-4 max-sm:auto-cols-[78%] max-sm:grid-flow-col max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:scroll-px-4 max-sm:gap-4 max-sm:px-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+  <div id="job-grid" class="mt-6 grid gap-7 max-sm:-mx-4 max-sm:auto-cols-[74.1%] max-sm:grid-flow-col max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:scroll-px-4 max-sm:gap-4 max-sm:px-4 sm:grid-cols-2 lg:grid-cols-4"></div>
 </section>
 
 <!-- ===== Hire banner ===== -->
@@ -156,7 +160,7 @@
   <div class="flex flex-col items-start gap-6 rounded-3xl bg-primary p-7 text-paper md:flex-row md:items-center md:justify-between md:p-12">
     <div>
       <h2 class="text-[clamp(1.75rem,4vw,2.25rem)] font-bold">Hire workers directly.</h2>
-      <p class="mt-2.5 font-body text-lg font-medium text-[#dadaf5]">Post a vacancy and talk to workers yourself. Our staff check your company before your jobs go live.</p>
+      <p class="subtext mt-2.5 font-body text-lg font-medium text-[#dadaf5]">Post a vacancy and talk to workers yourself. Our staff check your company before your jobs go live.</p>
     </div>
     <a href="#" class="btn-orange min-h-[57px] shrink-0">Post a job<img src="assets/icon-right.svg" alt="" class="size-4"></a>
   </div>
@@ -167,7 +171,7 @@
   <div class="mx-auto max-w-[805px] text-center">
     <span class="inline-block rounded-full bg-primary/20 px-5 py-2.5 text-lg font-bold text-primary">Why Jobaira</span>
     <h2 class="mt-6 text-[clamp(2rem,5vw,3rem)] leading-[1.17] font-bold tracking-[-0.03em] text-balance">Built for workers who've been cheated before.</h2>
-    <p class="mt-3 font-body text-lg font-medium text-grey">Every employer is checked by our staff before their jobs go live. No middlemen: that's not a marketing line, it's how Jobaira works.</p>
+    <p class="subtext mt-3 font-body text-lg font-medium text-grey">Every employer is checked by our staff before their jobs go live. No middlemen: that's not a marketing line, it's how Jobaira works.</p>
   </div>
 
   <div class="mx-auto mt-[59px] grid items-start gap-5 max-md:max-w-[420px] md:grid-cols-2 lg:grid-cols-3">
@@ -175,7 +179,7 @@
       <article class="@container relative aspect-[417/244] overflow-hidden rounded-[20px] bg-cream">
         <div class="absolute top-[46.65%] left-[7.47%] w-[73%]">
           <h3 class="text-[5.76cqw] font-bold">No agents</h3>
-          <p class="mt-[2.6cqw] font-body text-[4.32cqw] leading-snug font-medium tracking-[.02em] text-grey">Talk to employers directly. Nobody takes a cut.</p>
+          <p class="mt-[2.6cqw] font-body text-[4.32cqw] leading-snug font-medium tracking-[.02em] text-grey max-sm:tracking-tight">Talk to employers directly. Nobody takes a cut.</p>
         </div>
       </article>
       <article class="@container relative aspect-[417/332] overflow-hidden rounded-[20px] bg-secondary">
@@ -209,7 +213,7 @@
       <article class="@container relative aspect-[417/244] overflow-hidden rounded-[20px] bg-cream">
         <div class="absolute top-[36%] left-[8.63%] w-[74%]">
           <h3 class="text-[5.76cqw] font-bold">Simple login</h3>
-          <p class="mt-[2.6cqw] font-body text-[4.32cqw] leading-snug font-medium tracking-[.02em] text-grey">Just your mobile number and an OTP. Apply with 4 details: name, date of birth, trade and city.</p>
+          <p class="mt-[2.6cqw] font-body text-[4.32cqw] leading-snug font-medium tracking-[.02em] text-grey max-sm:tracking-tight">Just your mobile number and an OTP. Apply with 4 details: name, date of birth, trade and city.</p>
         </div>
       </article>
     </div>
@@ -223,7 +227,7 @@
       <div>
         <span class="inline-block rounded-full bg-primary/20 px-5 py-3 text-base font-bold text-primary">Testimonials</span>
         <h2 class="mt-6 text-[clamp(2rem,4vw,3.375rem)] leading-[1.15] font-bold tracking-[-0.025em] text-balance">Trusted by workers and employers</h2>
-        <p class="mt-5 max-w-md font-body text-xl leading-8 font-medium text-sub">Hear from people who hired, and got hired, with no agent in between.</p>
+        <p class="subtext mt-5 max-w-md font-body text-xl leading-8 font-medium text-sub">Hear from people who hired, and got hired, with no agent in between.</p>
         <a href="#" class="btn-orange mt-6 min-h-[55px]">Post a Job<img src="assets/icon-right.svg" alt="" class="size-4"></a>
       </div>
       <div>
@@ -249,7 +253,7 @@
   <div class="px-4">
     <div class="mx-auto max-w-[1280px] rounded-[32px] bg-primary px-6 py-12 text-center text-paper md:rounded-[64px]">
       <h2 class="mx-auto max-w-[460px] text-[clamp(2.25rem,6vw,4rem)] leading-[1.125] font-semibold tracking-[-0.02em] text-balance">Your next job starts here.</h2>
-      <p class="mt-6 font-body text-lg font-medium md:text-xl">Find work directly, or hire workers yourself. No agents in between.</p>
+      <p class="subtext mt-6 font-body text-lg font-medium md:text-xl">Find work directly, or hire workers yourself. No agents in between.</p>
       <div class="mt-10 flex flex-wrap justify-center gap-3.5 md:mt-[75px]">
         <a href="#jobs" class="btn-orange min-h-[55px]">Find a Job<img src="assets/icon-right.svg" alt="" class="size-4"></a>
         <a href="#hire" class="btn min-h-[55px] border border-paper hover:bg-white/10">Post a Job<img src="assets/icon-right-white.svg" alt="" class="size-4"></a>
@@ -263,7 +267,7 @@
         <img src="assets/logo-mark.svg" alt="" class="h-[52px] w-[46px]">
         <img src="assets/logo-word.svg" alt="Jobaira" class="h-[30px] w-[137px]">
       </div>
-      <p class="mt-4 font-body text-xl font-medium text-[#454558]">Workers and employers, connected directly.</p>
+      <p class="subtext mt-4 font-body text-xl font-medium text-[#454558]">Workers and employers, connected directly.</p>
     </div>
     <div class="grid grid-cols-2 gap-6 font-body text-sm font-medium text-[#454558] md:grid-cols-[repeat(3,150px)_auto]">
       <div>
