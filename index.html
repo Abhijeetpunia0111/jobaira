@@ -9,7 +9,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <style type="text/tailwindcss">
   @theme {
-    --color-primary: #2323c9;
+    --color-primary: #003d7c;
     --color-secondary: #ff7a1a;
     --color-ink: #14142b;
     --color-sub: #505050;
@@ -23,6 +23,7 @@
   }
   @layer base {
     html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    html:has(dialog[open]) { overflow: hidden; }
     body { @apply bg-paper font-head text-ink; }
     button, a { @apply cursor-pointer; }
     :focus-visible { @apply outline-2 outline-offset-2 outline-secondary; }
@@ -89,6 +90,9 @@
         </div>
       </div>
       <button type="button" class="btn-orange max-lg:hidden"><img src="assets/icon-user.svg" alt="" class="size-4">Login</button>
+      <button id="sheet-btn" type="button" class="grid size-12 place-items-center rounded-full border border-grey/30 sm:hidden" aria-label="Choose language" aria-haspopup="dialog">
+        <img src="assets/icon-globe.svg" alt="" class="size-5">
+      </button>
       <button id="menu-btn" type="button" class="grid size-12 place-items-center rounded-full border border-grey/30 lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="menu">
         <span class="h-0.5 w-5 bg-ink shadow-[0_6px_0_var(--color-ink),0_-6px_0_var(--color-ink)]"></span>
       </button>
@@ -99,10 +103,6 @@
     <li><a href="#jobs" class="block py-3">Find a Job</a></li>
     <li><a href="#hire" class="block py-3">Hire an Employee</a></li>
     <li><a href="#contact" class="block py-3">Contact</a></li>
-    <li class="grid grid-cols-2 gap-2 pt-2 sm:hidden">
-      <button type="button" data-lang="en" lang="en" class="btn border border-grey/30 text-base aria-pressed:border-primary aria-pressed:text-primary">English</button>
-      <button type="button" data-lang="hi" lang="hi" class="btn border border-grey/30 text-base aria-pressed:border-primary aria-pressed:text-primary">हिन्दी</button>
-    </li>
     <li class="py-3"><button type="button" class="btn-orange w-full"><img src="assets/icon-user.svg" alt="" class="size-4">Login</button></li>
   </ul>
 </header>
@@ -124,7 +124,7 @@
     <!-- art: positions are percentages of the 800×581 Figma area -->
     <div class="@container relative mx-auto mt-6 aspect-[800/581] w-full max-w-[800px] overflow-hidden lg:absolute lg:top-0 lg:right-0 lg:mt-0 lg:w-[52.05%] max-lg:[transform:translateX(-5%)]">
       <div class="absolute top-[3.27%] left-[19.09%] h-[105.7%] w-[32.71%] bg-primary [clip-path:polygon(37.25%_0,100%_0,62.75%_100%,0_100%)]"></div>
-      <div class="absolute top-[3.27%] left-[42.66%] h-[105.7%] w-[32.71%] bg-[#1a1a98] [clip-path:polygon(37.25%_0,100%_0,62.75%_100%,0_100%)]"></div>
+      <div class="absolute top-[3.27%] left-[42.66%] h-[105.7%] w-[32.71%] bg-[#002d5c] [clip-path:polygon(37.25%_0,100%_0,62.75%_100%,0_100%)]"></div>
       <div class="absolute top-[3.27%] left-[66.23%] h-[105.7%] w-[32.71%] bg-primary [clip-path:polygon(37.25%_0,100%_0,62.75%_100%,0_100%)]"></div>
       <p class="absolute top-[10.07%] left-[33.39%] text-paper"><b class="block text-[3.84cqw] leading-[1.4] font-extrabold">₹0</b><span class="block font-body text-[1.92cqw]">fee for workers</span></p>
       <p class="absolute top-[10.07%] left-[56.96%] text-paper"><b class="block text-[3.84cqw] leading-[1.4] font-extrabold">Direct</b><span class="block font-body text-[1.92cqw]">no agents</span></p>
@@ -178,7 +178,7 @@
   <div class="flex flex-col items-start gap-6 rounded-3xl bg-primary p-7 text-paper md:flex-row md:items-center md:justify-between md:p-12">
     <div>
       <h2 class="text-[clamp(1.75rem,4vw,2.25rem)] font-bold">Hire workers directly.</h2>
-      <p class="subtext mt-2.5 font-body text-lg font-medium text-[#dadaf5]">Post a vacancy and talk to workers yourself. Our staff check your company before your jobs go live.</p>
+      <p class="subtext mt-2.5 font-body text-lg font-medium text-[#d3e0ee]">Post a vacancy and talk to workers yourself. Our staff check your company before your jobs go live.</p>
     </div>
     <a href="#" class="btn-orange min-h-[57px] shrink-0">Post a job<img src="assets/icon-right.svg" alt="" class="size-4"></a>
   </div>
@@ -282,7 +282,7 @@
         </div>
       </article>
       <article class="relative flex min-h-[340px] flex-col overflow-hidden rounded-3xl bg-primary p-7 text-paper max-lg:pb-[230px] sm:p-8 max-lg:sm:pb-8">
-        <div class="absolute right-0 bottom-0 h-[62%] w-[52%] max-w-[300px] rounded-t-full bg-[#4a4ad8] max-lg:h-[170px]"></div>
+        <div class="absolute right-0 bottom-0 h-[62%] w-[52%] max-w-[300px] rounded-t-full bg-[#2a639c] max-lg:h-[170px]"></div>
         <div class="crop p-full right-0 bottom-0 aspect-[296/346] h-[88%] grayscale max-lg:h-[220px] [&_img]:object-top"><img src="assets/woman-or-delivery.png" alt="A smiling delivery partner"></div>
         <div class="relative flex flex-1 flex-col items-start sm:w-[56%]">
           <span class="rounded-full bg-paper px-3.5 py-1.5 text-xs font-bold text-ink">For employers</span>
@@ -314,6 +314,11 @@
         <img src="assets/logo-word.svg" alt="Jobaira" class="h-[30px] w-[137px]">
       </div>
       <p class="subtext mt-4 font-body text-xl font-medium text-[#454558]">Workers and employers, connected directly.</p>
+      <div class="mt-6 flex flex-wrap items-center gap-2">
+        <span class="mr-1 flex items-center gap-2 font-body text-sm font-medium text-[#454558]"><img src="assets/icon-globe.svg" alt="" class="size-4"><span>Language</span></span>
+        <button type="button" data-lang="en" lang="en" class="min-h-11 rounded-full border border-grey/40 px-5 text-sm font-bold hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-paper">English</button>
+        <button type="button" data-lang="hi" lang="hi" class="min-h-11 rounded-full border border-grey/40 px-5 text-sm font-bold hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-paper">हिन्दी</button>
+      </div>
     </div>
     <div class="grid grid-cols-2 gap-6 font-body text-sm font-medium text-[#454558] md:grid-cols-[repeat(3,150px)_auto]">
       <div>
@@ -347,6 +352,21 @@
     <div class="absolute inset-x-0 top-0 h-[12%] bg-linear-to-b from-[#f1eff8] to-transparent"></div>
   </div>
 </footer>
+
+<!-- language bottom sheet, phones only -->
+<dialog id="sheet" aria-labelledby="sheet-title" class="top-auto bottom-0 m-0 w-full max-w-none translate-y-full rounded-t-3xl bg-paper p-0 text-ink transition-transform duration-300 ease-out backdrop:bg-ink/45 data-open:translate-y-0 motion-reduce:transition-none sm:hidden">
+  <div class="px-5 pt-3 pb-8">
+    <div class="mx-auto h-1.5 w-10 rounded-full bg-grey/30"></div>
+    <div class="mt-3 flex items-center justify-between">
+      <h2 id="sheet-title" class="text-xl font-bold">Choose language</h2>
+      <button id="sheet-close" type="button" class="grid size-11 place-items-center rounded-full text-2xl text-sub" aria-label="Close">×</button>
+    </div>
+    <div class="mt-3 grid gap-2.5">
+      <button type="button" data-lang="en" lang="en" class="group/opt flex min-h-14 items-center justify-between rounded-2xl border border-grey/30 px-5 text-lg font-medium aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:font-bold aria-pressed:text-primary">English<span class="invisible group-aria-pressed/opt:visible" aria-hidden="true">✓</span></button>
+      <button type="button" data-lang="hi" lang="hi" class="group/opt flex min-h-14 items-center justify-between rounded-2xl border border-grey/30 px-5 text-lg font-medium aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:font-bold aria-pressed:text-primary">हिन्दी<span class="invisible group-aria-pressed/opt:visible" aria-hidden="true">✓</span></button>
+    </div>
+  </div>
+</dialog>
 
 <script>
   // sticky header
@@ -452,6 +472,8 @@
   var lang = 'en';
   var hindi = {
     'Home': 'होम',
+    'Language': 'भाषा',
+    'Choose language': 'भाषा चुनें',
     'Find a Job': 'नौकरी खोजें',
     'Hire an Employee': 'कर्मचारी रखें',
     'Contact': 'संपर्क',
@@ -577,6 +599,25 @@
     try { localStorage.setItem('lang', lang); } catch {}
     translate();
   }));
+  // phone bottom sheet: slide in, slide out, then close
+  const sheet = document.getElementById('sheet');
+  const openSheet = () => {
+    menu.removeAttribute('data-open');
+    menuBtn.setAttribute('aria-expanded', false);
+    sheet.showModal();
+    sheet.offsetHeight;   // lay it out off screen first so it can slide
+    sheet.setAttribute('data-open', '');
+  };
+  const closeSheet = () => {
+    sheet.removeAttribute('data-open');
+    setTimeout(() => sheet.close(), 300);
+  };
+  document.getElementById('sheet-btn').onclick = openSheet;
+  document.getElementById('sheet-close').onclick = closeSheet;
+  sheet.onclick = e => { if (e.target === sheet) closeSheet(); };   // tap outside
+  sheet.oncancel = e => { e.preventDefault(); closeSheet(); };      // Escape key
+  sheet.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', closeSheet));
+  matchMedia('(min-width: 40rem)').addEventListener('change', e => { if (e.matches) sheet.close(); });
   try { lang = localStorage.getItem('lang') === 'hi' ? 'hi' : 'en'; } catch {}
   translate();
 </script>
