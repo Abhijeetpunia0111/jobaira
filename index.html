@@ -268,7 +268,35 @@
 
 <!-- ===== CTA + footer ===== -->
 <footer id="contact" class="bg-linear-to-t from-[#f1eff8] from-55% to-white pt-5">
+  <!-- TEST B: two cards. To compare, remove "hidden" from TEST A below and add it here -->
   <div class="px-4">
+    <div class="mx-auto grid max-w-[1280px] gap-4 lg:grid-cols-2">
+      <article class="relative flex min-h-[340px] flex-col overflow-hidden rounded-3xl bg-[#ffe7d6] p-7 max-lg:pb-[230px] sm:p-8 max-lg:sm:pb-8">
+        <div class="absolute right-0 bottom-0 h-[62%] w-[52%] max-w-[300px] rounded-t-full bg-[#ffc9a3] max-lg:h-[170px]"></div>
+        <div class="crop p-cook right-0 bottom-0 aspect-[296/346] h-[88%] grayscale max-lg:h-[220px]"><img src="assets/cook.png" alt="A chef giving a thumbs up"></div>
+        <div class="relative flex flex-1 flex-col items-start sm:w-[56%]">
+          <span class="rounded-full bg-paper px-3.5 py-1.5 text-xs font-bold">For workers</span>
+          <h2 class="mt-4 text-[clamp(1.6rem,2.2vw,2rem)] leading-tight font-bold">Find your next job.</h2>
+          <p class="subtext mt-4 font-body text-base leading-relaxed text-sub">Browse jobs from checked employers. No agents, no fees, direct contact with employers.</p>
+          <a href="#jobs" class="btn-orange mt-6 text-base lg:mt-auto">Find work<img src="assets/icon-right.svg" alt="" class="size-4"></a>
+        </div>
+      </article>
+      <article class="relative flex min-h-[340px] flex-col overflow-hidden rounded-3xl bg-primary p-7 text-paper max-lg:pb-[230px] sm:p-8 max-lg:sm:pb-8">
+        <div class="absolute right-0 bottom-0 h-[62%] w-[52%] max-w-[300px] rounded-t-full bg-[#4a4ad8] max-lg:h-[170px]"></div>
+        <div class="crop p-full right-0 bottom-0 aspect-[296/346] h-[88%] grayscale max-lg:h-[220px] [&_img]:object-top"><img src="assets/woman-or-delivery.png" alt="A smiling delivery partner"></div>
+        <div class="relative flex flex-1 flex-col items-start sm:w-[56%]">
+          <span class="rounded-full bg-paper px-3.5 py-1.5 text-xs font-bold text-ink">For employers</span>
+          <h2 class="mt-4 text-[clamp(1.6rem,2.2vw,2rem)] leading-tight font-bold">Hire workers directly.</h2>
+          <p class="subtext mt-4 font-body text-base leading-relaxed">Post a vacancy and talk to workers yourself. Our staff check your company before your jobs go live.</p>
+          <a href="#" class="btn mt-6 bg-paper text-base text-primary lg:mt-auto">Post a job
+            <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- TEST A: previous design, hidden for testing -->
+  <div class="px-4" hidden>
     <div class="mx-auto max-w-[1280px] rounded-[32px] bg-primary px-6 py-12 text-center text-paper md:rounded-[64px]">
       <h2 class="mx-auto max-w-[460px] text-[clamp(2.25rem,6vw,4rem)] leading-[1.125] font-semibold tracking-[-0.02em] text-balance">Your next job starts here.</h2>
       <p class="subtext mt-6 font-body text-lg font-medium md:text-xl">Find work directly, or hire workers yourself. No agents in between.</p>
@@ -493,6 +521,10 @@
     'Hiring directly was straightforward. We spoke with Maya, checked her experience, and agreed on the role and start date.': 'सीधे भर्ती करना आसान था। हमने माया से बात की, उनका अनुभव जाँचा, और काम व शुरू करने की तारीख तय की।',
     'The company check was clear. We confirmed the business details and spoke with the listed contact before moving forward.': 'कंपनी की जाँच साफ़ थी। आगे बढ़ने से पहले हमने कारोबार की जानकारी पक्की की और दिए गए संपर्क से बात की।',
     'No one asked me to pay a fee to apply or get the job.': 'आवेदन करने या नौकरी पाने के लिए किसी ने मुझसे पैसे नहीं माँगे।',
+    'For workers': 'कामगारों के लिए',
+    'Find your next job.': 'अपनी अगली नौकरी खोजें।',
+    'Browse jobs from checked employers. No agents, no fees, direct contact with employers.': 'जाँचे हुए नियोक्ताओं की नौकरियाँ देखें। कोई एजेंट नहीं, कोई फ़ीस नहीं, नियोक्ता से सीधा संपर्क।',
+    'Find work': 'काम खोजें',
     'Your next job starts here.': 'आपकी अगली नौकरी यहीं से।',
     'Find work directly, or hire workers yourself. No agents in between.': 'सीधे काम खोजें या खुद कामगार रखें। बीच में कोई एजेंट नहीं।',
     'Workers and employers, connected directly.': 'कामगार और नियोक्ता, सीधे जुड़े।',
